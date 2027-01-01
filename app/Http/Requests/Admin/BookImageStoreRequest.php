@@ -2,15 +2,9 @@
 
 namespace App\Http\Requests\Admin;
 
-use App\Services\Books\BookImageService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * @phpstan-import-type BookImageStoreData from BookImageService
- *
- * @method ($key is null ? BookImageStoreData : mixed) validated(array<string>|int|string|null $key = null, mixed $default = null)
- */
 class BookImageStoreRequest extends FormRequest
 {
     /**
@@ -18,7 +12,7 @@ class BookImageStoreRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return false;
     }
 
     /**
@@ -29,17 +23,7 @@ class BookImageStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => [
-                'required',
-                'image',
-                'mimes:jpg,jpeg,png,webp',
-                'max:5120',
-            ],
-
-            'is_primary' => [
-                'sometimes',
-                'boolean',
-            ],
+            //
         ];
     }
 }

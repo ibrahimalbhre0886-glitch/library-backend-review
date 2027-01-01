@@ -2,16 +2,9 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Services\Auth\AuthService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
-/**
- * @phpstan-import-type RegisterData from AuthService
- *
- * @method ($key is null ? RegisterData : mixed) validated(array<string>|int|string|null $key = null, mixed $default = null)
- */
 class RegisterRequest extends FormRequest
 {
     /**
@@ -22,14 +15,6 @@ class RegisterRequest extends FormRequest
         return true;
     }
 
-    protected function prepareForValidation(): void
-    {
-        if (is_string($this->input('email'))) {
-            $email = trim($this->input('email'));
-            $this->merge(['email' => $email === '' ? null : strtolower($email)]);
-        }
-    }
-
     /**
      * Get the validation rules that apply to the request.
      *
@@ -38,17 +23,16 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'first_name' => 'required|string|max:100',
-            'last_name' => 'required|string|max:100',
+            "first_name" => "required|string|max:100",
+            "last_name" => "required|string|max:100",
             'phone' => [
                 'required',
                 'string',
                 'regex:/\A09[0-9]{8}\z/',
                 'unique:users,phone',
             ],
-            'email' => ['nullable', 'string', 'email:rfc', 'max:254', 'unique:users,email'],
-            'otp' => ['nullable', Rule::prohibitedIf(! $this->filled('email')), 'string', 'regex:/\A[0-9]{6}\z/'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            "email" => "nullable|email|max:255|unique:users,email",
+            "password" => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }
 

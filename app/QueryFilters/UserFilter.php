@@ -9,9 +9,6 @@ use Spatie\QueryBuilder\QueryBuilder;
 
 class UserFilter
 {
-    /**
-     * @return QueryBuilder<User>
-     */
     public function apply(): QueryBuilder
     {
         return QueryBuilder::for(User::query())

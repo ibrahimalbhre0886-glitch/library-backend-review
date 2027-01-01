@@ -4,10 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'author_id',
@@ -22,43 +22,28 @@ class Book extends Model
 {
     use SoftDeletes;
 
-    /**
-     * @return BelongsTo<Author, $this>
-     */
-    public function author(): BelongsTo
+    public function author()
     {
         return $this->belongsTo(Author::class);
     }
 
-    /**
-     * @return BelongsTo<Category, $this>
-     */
-    public function category(): BelongsTo
+    public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    /**
-     * @return HasMany<BookImage, $this>
-     */
-    public function images(): HasMany
+    public function images()
     {
         return $this->hasMany(BookImage::class)->orderBy('sort_order');
     }
 
-    /**
-     * @return HasOne<BookImage, $this, BookImage|null>
-     */
-    public function primaryImage(): HasOne
+    public function primaryImage()
     {
         return $this->hasOne(BookImage::class)
             ->where('is_primary', true);
     }
 
-    /**
-     * @return HasMany<LoanItem, $this>
-     */
-    public function loanItems(): HasMany
+    public function loanItems()
     {
         return $this->hasMany(LoanItem::class);
     }
@@ -70,4 +55,10 @@ class Book extends Model
             'stock_quantity' => 'integer',
         ];
     }
+
+    
+    public function favorites()
+    {
+    return $this->hasMany(Favorite::class);
+   }
 }

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'loan_id',
@@ -17,22 +16,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LoanItem extends Model
 {
-    /**
-     * @return BelongsTo<Loan, $this>
-     */
-    public function loan(): BelongsTo
+    public function loan()
     {
         return $this->belongsTo(Loan::class);
     }
 
-    /**
-     * @return BelongsTo<Book, $this>
-     */
-    public function book(): BelongsTo
+    public function book()
     {
         return $this->belongsTo(Book::class);
     }
-
     protected function casts(): array
     {
         return [

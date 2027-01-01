@@ -15,8 +15,6 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
-    'library_admin_password' => env('LIBRARY_ADMIN_PASSWORD'),
-
     /*
     |--------------------------------------------------------------------------
     | Application Environment

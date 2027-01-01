@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Services\Categories;
@@ -5,17 +6,11 @@ namespace App\Services\Categories;
 use App\Exceptions\BusinessException;
 use App\Models\Category;
 use App\QueryFilters\CategoryFilter;
-use Illuminate\Pagination\LengthAwarePaginator;
+use App\QueryFilters\BookFilter;
 
-/**
- * @phpstan-type CategoryStoreData array{name: string, description?: string|null}
- */
 class CategoryService
 {
-    /**
-     * @return LengthAwarePaginator<int, Category>
-     */
-    public function paginate(CategoryFilter $filters): LengthAwarePaginator
+    public function paginate(CategoryFilter $filters)
     {
         return $filters->apply()
             ->paginate(10)
@@ -27,17 +22,23 @@ class CategoryService
         return Category::query()->findOrFail($id);
     }
 
-    /**
-     * @param  CategoryStoreData  $data
-     */
+    public function getCategoryBooks(int $id, BookFilter $filters)
+    {
+        $category = $this->getCategoryById($id);
+
+        return $filters->apply()
+            ->where('category_id', $category->id)
+            ->where('stock_quantity', '>', 0)
+            ->with(['author', 'category', 'images'])
+            ->paginate(10)
+            ->withQueryString();
+    }
+
     public function createCategory(array $data): Category
     {
         return Category::create($data);
     }
 
-    /**
-     * @param  array{name?: string, description?: string|null}  $data
-     */
     public function updateCategory(int $id, array $data): Category
     {
         $category = $this->getCategoryById($id);

@@ -11,11 +11,9 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * @phpstan-type LoanStoreData array{delivery_address: string, items: array<array{book_id: int|numeric-string, quantity: int|numeric-string, return_date: string}>}
- */
 class LoanService
 {
+
     public function getLoanById(int $id): Loan
     {
         return Loan::with([
@@ -24,15 +22,9 @@ class LoanService
         ])->findOrFail($id);
     }
 
-    /**
-     * @param  LoanStoreData  $data
-     */
     public function createLoan(array $data, int $userId): Loan
     {
         return DB::transaction(function () use ($data, $userId) {
-            // Lock in the same order as sending and returning, then keep the submitted item order.
-            $books = Book::query()->orderBy('id')->lockForUpdate()
-                ->findOrFail(array_column($data['items'], 'book_id'))->keyBy('id');
 
             $loan = Loan::create([
                 'user_id' => $userId,
@@ -44,12 +36,12 @@ class LoanService
 
             foreach ($data['items'] as $item) {
 
-                $book = $books[(int) $item['book_id']];
+                $book = Book::findOrFail($item['book_id']);
 
                 if ($book->stock_quantity < $item['quantity']) {
                     throw ValidationException::withMessages([
                         'items' => [
-                            "Insufficient quantity for book: {$book->title}",
+                            "Insufficient quantity for book: {$book->title}"
                         ],
                     ]);
                 }
@@ -65,7 +57,6 @@ class LoanService
             return $loan->load(['user', 'loanItems.book']);
         });
     }
-
     public function sendLoan(int $id): Loan
     {
         return DB::transaction(function () use ($id) {
@@ -86,7 +77,7 @@ class LoanService
                 if ($book->stock_quantity < $item->quantity) {
                     throw ValidationException::withMessages([
                         'items' => [
-                            "Insufficient quantity for book: {$book->title}",
+                            "Insufficient quantity for book: {$book->title}"
                         ],
                     ]);
                 }
@@ -173,9 +164,6 @@ class LoanService
         return $loan->load(['user', 'loanItems.book']);
     }
 
-    /**
-     * @return LengthAwarePaginator<int, Loan>
-     */
     public function getAllLoans(LoanFilter $filters): LengthAwarePaginator
     {
         return $filters->apply()
@@ -183,9 +171,6 @@ class LoanService
             ->paginate(10);
     }
 
-    /**
-     * @return LengthAwarePaginator<int, Loan>
-     */
     public function getMyLoans(int $userId, LoanFilter $filters): LengthAwarePaginator
     {
         return $filters->apply()

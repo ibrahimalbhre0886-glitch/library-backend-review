@@ -42,3 +42,10 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+storage/sf_proc_*
+vendor_backup/
+
+/storage/logs/*
+!/storage/logs/.gitignore
+/database/*.sqlite
+/database/*.sqlite3

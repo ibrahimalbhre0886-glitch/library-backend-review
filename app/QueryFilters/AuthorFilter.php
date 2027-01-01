@@ -8,9 +8,6 @@ use Spatie\QueryBuilder\QueryBuilder;
 
 class AuthorFilter
 {
-    /**
-     * @return QueryBuilder<Author>
-     */
     public function apply(): QueryBuilder
     {
         return QueryBuilder::for(Author::class)

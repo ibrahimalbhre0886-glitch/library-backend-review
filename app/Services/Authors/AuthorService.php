@@ -5,17 +5,11 @@ namespace App\Services\Authors;
 use App\Exceptions\BusinessException;
 use App\Models\Author;
 use App\QueryFilters\AuthorFilter;
-use Illuminate\Pagination\LengthAwarePaginator;
+use App\QueryFilters\BookFilter;
 
-/**
- * @phpstan-type AuthorStoreData array{name: string, bio?: string|null}
- */
 class AuthorService
 {
-    /**
-     * @return LengthAwarePaginator<int, Author>
-     */
-    public function paginate(AuthorFilter $filters): LengthAwarePaginator
+    public function paginate(AuthorFilter $filters)
     {
         return $filters->apply()
             ->paginate(10)
@@ -27,17 +21,23 @@ class AuthorService
         return Author::query()->findOrFail($id);
     }
 
-    /**
-     * @param  AuthorStoreData  $data
-     */
+    public function getAuthorBooks(int $id, BookFilter $filters)
+    {
+        $author = $this->getAuthorById($id);
+
+        return $filters->apply()
+            ->where('author_id', $author->id)
+            ->where('stock_quantity', '>', 0)
+            ->with(['author', 'category', 'images'])
+            ->paginate(10)
+            ->withQueryString();
+    }
+
     public function createAuthor(array $data): Author
     {
         return Author::create($data);
     }
 
-    /**
-     * @param  array{name?: string, bio?: string|null}  $data
-     */
     public function updateAuthor(int $id, array $data): Author
     {
         $author = $this->getAuthorById($id);

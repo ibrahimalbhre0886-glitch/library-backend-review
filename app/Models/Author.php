@@ -4,20 +4,20 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'bio'])]
 
 class Author extends Model
 {
     use SoftDeletes;
+    
 
-    /**
-     * @return HasMany<Book, $this>
-     */
-    public function books(): HasMany
+    public function books()
     {
         return $this->hasMany(Book::class);
     }
+
+   
 }

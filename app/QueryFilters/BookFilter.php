@@ -8,9 +8,6 @@ use Spatie\QueryBuilder\QueryBuilder;
 
 class BookFilter
 {
-    /**
-     * @return QueryBuilder<Book>
-     */
     public function apply(): QueryBuilder
     {
         return QueryBuilder::for(Book::class)

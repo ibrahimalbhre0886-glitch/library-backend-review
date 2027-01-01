@@ -17,12 +17,12 @@ class UserResetPasswordRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array{password: string}
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
-            'password' => 'required|string|min:8|confirmed',
+            "password" => 'required|string|min:8|confirmed'
         ];
     }
 }

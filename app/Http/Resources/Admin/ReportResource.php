@@ -14,15 +14,6 @@ class ReportResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
-            'from_date' => $this->resource['from_date'],
-            'to_date' => $this->resource['to_date'],
-
-            'total_orders' => $this->resource['total_orders'],
-            'orders' => $this->resource['orders'],
-
-            'total_borrowed_books' => $this->resource['total_borrowed_books'],
-            'borrowed_books' => $this->resource['borrowed_books'],
-        ];
+        return parent::toArray($request);
     }
 }
